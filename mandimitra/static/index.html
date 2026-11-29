@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MandiMitra: sell at the right mandi</title>
+<meta name="description" content="Voice-first AI that shows MP farmers the mandi and day with the best net income. English, Hindi, Telugu, Tamil.">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <strong class="brand">MandiMitra</strong>
+  <nav aria-label="Settings">
+    <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="ta">தமிழ்</option></select>
+    <button id="signin" type="button">Sign in</button>
+  </nav>
+</header>
+<main id="main">
+  <div class="spacer"></div>
+  <h1 data-i="h1">Sell at the right mandi, on the right day.</h1>
+  <p class="lead" data-i="problem">Farmers in Indore and MP sell at the nearest mandi without knowing prices elsewhere, and lose income.</p>
+  <form id="f" class="card" autocomplete="off">
+    <label for="q" data-i="label">Tell me your crop, quantity and town</label>
+    <div class="row">
+      <input id="q" maxlength="120" data-ph="ph" placeholder="soybean 20 quintal Mhow" required>
+      <button type="button" id="mic" data-i="speak">Speak</button>
+      <button id="go" class="primary" data-i="go">Plan</button>
+    </div>
+    <button type="button" id="demo" class="ghost" data-i="demo">Run demo</button>
+  </form>
+  <section id="out" class="card" aria-live="polite" hidden></section>
+  <form id="g" class="card">
+    <h2 data-i="ask">Ask MandiMitra</h2>
+    <label for="aq" class="sr" data-i="ask">Ask MandiMitra</label>
+    <div class="row"><input id="aq" maxlength="300" data-ph="askph" placeholder="What is e-NAM?" required><button class="primary" data-i="askgo">Ask</button></div>
+    <div id="ans" aria-live="polite"></div>
+  </form>
+</main>
+<div class="ctl" role="group" aria-label="Map" data-al="map">
+  <button id="rl" type="button" data-al="rotL" aria-label="Rotate left">◀</button>
+  <button id="rr" type="button" data-al="rotR" aria-label="Rotate right">▶</button>
+  <button id="zi" type="button" data-al="zin" aria-label="Zoom in">+</button>
+  <button id="zo" type="button" data-al="zout" aria-label="Zoom out">−</button>
+  <button id="rs" type="button" data-i="reset">Reset view</button>
+  <button id="motion" type="button" aria-pressed="true">Motion on</button>
+</div>
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt" data-i="dtitle">Sign in or create an account</h2>
+  <label for="em" data-i="email">Email</label><input id="em" type="email" autocomplete="email">
+  <label for="pw" data-i="pw">Password (8+ characters)</label><input id="pw" type="password" autocomplete="current-password">
+  <p id="msg" role="status" class="err"></p>
+  <div class="row"><button id="login" class="primary" data-i="signin">Sign in</button><button id="reg" data-i="create">Create account</button><button id="cancel" data-i="cancel">Cancel</button></div>
+</dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
